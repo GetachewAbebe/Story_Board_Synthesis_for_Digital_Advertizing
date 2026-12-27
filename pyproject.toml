@@ -1,0 +1,43 @@
+[project]
+name = "storyboard-synthesis"
+version = "0.1.0"
+description = "Turn textual ad concepts and creative assets into storyboards"
+readme = "README.md"
+requires-python = ">=3.12"
+dependencies = [
+    "agent-framework-core>=1.29",
+    "agent-framework-ollama>=1.0.0b261112",
+    "jinja2>=3.1",
+    "matplotlib>=3.11",
+    "numpy>=2.5",
+    "onnxruntime>=1.32",
+    "opencv-python-headless>=5.1.0.95",
+    "pandas>=3.1",
+    "pillow>=13.0",
+    "playwright>=1.50",
+    "pooch>=1.8",
+    "pydantic>=2.10",
+    "pytesseract>=0.3.13",
+    "rembg[cpu]>=2.0.98",
+    "scipy>=1.18",
+    "seaborn>=0.13.2",
+    "webcolors>=26.12",
+]
+
+[project.scripts]
+storyboard = "storyboard.__main__:main"
+
+[dependency-groups]
+dev = ["ipykernel>=7.4", "pytest>=9.2"]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["storyboard"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]
+markers = ["model: runs the real detection model, downloading it the first time"]
